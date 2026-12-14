@@ -1,0 +1,33 @@
+# News, identifiers and human coding work stay outside the public tree.
+*.duckdb*
+*.parquet
+*.xls
+*.xlsx
+*.dta
+*.zip
+*.jsonl
+*.env
+.env*
+*.key
+*private_key*
+*Local_coder*
+*ocjene*
+comparison.csv
+resolved.csv
+agreement.csv
+items/
+licensed/
+private/
+__pycache__/
+.venv/
+.Rhistory
+.RData
+~$*
+.DS_Store
+Thumbs.db
+
+# Local extended analysis
+outlets.csv
+validity.csv
+*.duckdb.wal
+*.parquet

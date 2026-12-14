@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geopolitical news in Croatia · Data explorer</title>
+<meta name="description" content="Compare Croatian geopolitical coverage with global GPR across 70 months. Explore threats, acts, sanctions and trade. Download the data and working paper.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23094f60'/%3E%3Cpath d='M4 23 l7 -5 5 -11 4 14 8 -4' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e37;--sea:#006681;--red:#c23d28;--text:#344d55;--muted:#556972;--paper:#fcfcf9;--line:#cbd7d9;--ice:#e7f0f1;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.49 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select{cursor:pointer;color:inherit;font:inherit;background:transparent;border:0;border-radius:4px}
+a{color:var(--sea);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #148eb5;outline-offset:3px}
+main,header,footer{max-width:1160px;margin:auto;padding:0 40px}
+header{display:flex;align-items:center;justify-content:space-between;border-top:5px solid var(--ink);min-height:71px}
+header a{color:var(--ink);font-weight:600;text-decoration:none}
+.mast{display:flex;align-items:center;gap:12px;font:700 19px var(--serif)}
+nav{display:flex;gap:24px;font-size:14px}
+.hero{padding:27px 0 24px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--red)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;line-height:1.12}
+h1{font-size:clamp(35px,4.4vw,55px);letter-spacing:-.04em;margin:8px 0 10px}
+.hero p{font-size:17px;color:var(--text);max-width:720px}
+.primary,.border{display:inline-flex;gap:14px;align-items:center;justify-content:center;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;line-height:1;padding:15px 20px;border:1px solid var(--ink);border-radius:3px}
+.primary{color:white;background:var(--ink)}
+.primary:hover{background:#00536a}
+.border{color:var(--ink)}
+.border:hover,button:hover{background:var(--ice)}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:11px 0}
+#tabs{display:flex;gap:4px;flex-wrap:wrap}
+#tabs button{padding:9px 13px;font-size:14px;font-weight:600}
+#tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+select{font-weight:600;font-size:14px;border:1px solid #b1c2c7;padding:8px 10px;border-radius:3px;background:white}
+#chartheading{font-size:14px;line-height:1.4;margin-top:18px;color:var(--muted)}
+#chartheading strong{color:var(--ink)}
+#legend{display:flex;align-items:center;gap:12px 25px;flex-wrap:wrap;padding-top:10px;font-size:14px;font-weight:600}
+#legend span{display:inline-flex;gap:7px;align-items:center}
+#legend span:before{content:'';display:block;width:24px;height:3px;background:currentColor}
+#legend .band{color:var(--muted);font-weight:400;font-size:13px}
+#legend .band:before{height:13px;width:16px;background:#dfeaec}
+.plot{margin:10px 0 0;position:relative}
+#chart{display:block;width:100%;height:315px;cursor:crosshair;touch-action:pan-y;overflow:visible}
+#chart text{font-family:'Segoe UI',Arial,sans-serif}
+.reading{display:grid;grid-template-columns:1.24fr 1fr 1fr 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:6px}
+.reading>div:not(:first-child){padding:0 8px 0 20px;border-left:1px solid var(--line)}
+.reading small{display:block;color:var(--muted);font-size:13px;margin:0 0 2px}
+.reading b,#month{display:block;font:normal 29px var(--serif);letter-spacing:-.02em;line-height:1.2}
+#month{font-size:24px}
+.pages{display:flex;gap:4px;align-items:center}
+.pages button{width:32px;height:35px;font-size:19px;border:1px solid var(--line)}
+.pages button:disabled{opacity:.35;cursor:default}
+#month{flex:1}
+#desc{margin:13px 0 7px;font-size:14px;color:var(--muted)}
+input[type=range]{width:100%;margin:0;height:21px;accent-color:var(--sea);touch-action:pan-y;cursor:ew-resize}
+.jumps{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:13px 0 35px}
+.jumps button{padding:5px 10px;color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+.jumps span{margin-right:5px;font-weight:600}
+h2{font-size:30px;letter-spacing:-.025em}
+.lower{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;border-top:2px solid var(--ink);padding:26px 0 32px}
+.lower p{margin:14px 0 19px;color:var(--text)}
+.lower h2{margin-bottom:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.row span{color:var(--muted);font-size:13px;font-weight:400;text-align:right}
+.row:hover{text-decoration:underline}
+footer{padding-bottom:32px;font-size:13px;color:var(--muted)}
+footer p{border-top:1px solid var(--line);padding:15px 0 0}
+#tip{position:absolute;background:var(--ink);color:white;padding:10px 14px;pointer-events:none;font-size:13px;line-height:1.65;white-space:nowrap;border-radius:3px;box-shadow:0 3px 15px #21323415}
+[hidden]{display:none!important}
+@media(max-width:940px){.hero{align-items:flex-start;flex-direction:column;gap:16px}.reading{grid-template-columns:1.35fr 1fr 1fr .85fr}.reading>div:not(:first-child){padding-left:12px}.pages{flex-wrap:wrap}#month{flex-basis:100%}.lower{gap:36px}}
+@media(max-width:720px){
+main,header,footer{padding-left:18px;padding-right:18px}.mast{font-size:17px;gap:7px}nav{gap:13px;font-size:13px}header{min-height:60px}.mast svg{width:25px}nav a:first-child{display:none}.hero{padding:21px 0}.hero p{font-size:15px}#tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}#tabs button{font-size:13px;padding:9px 4px}#scale{width:100%}.modebar{gap:6px}#chart{height:245px}#legend{font-size:13px;gap:7px 14px}#legend span:before{width:16px}.reading{grid-template-columns:1fr 1fr;row-gap:14px}.reading>div:nth-child(3){border:0;padding:0}.reading>div:nth-child(2){order:3}.reading>div:nth-child(3){order:4;grid-column:2;grid-row:2;border-left:1px solid var(--line);padding-left:12px}.reading b{font-size:24px}.reading small{font-size:12px}#month{font-size:21px}#desc{font-size:13px}.lower{display:block}.lower section+section{margin-top:32px}.jumps{gap:2px;font-size:13px}.jumps button{padding:6px}.row{font-size:14px}.pages button{height:30px}h2{font-size:26px}.eyebrow{font-size:11px}.row span{max-width:38%}footer{padding-bottom:22px}}
+@media(max-width:400px){nav a:nth-child(2){display:none}}
+@media print{header nav,.primary,.pages button,.modebar,.jumps,.lower,input,#tip{display:none!important}#chart{height:265px}body{background:white}header,main,footer{padding:0}footer{margin-top:25px}.hero{padding:16px 0}}
+</style>
+</head>
+<body>
+<header>
+<div class="mast"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M1 22L8 16L13 3L19 19L25 13L31 16" stroke="#c23d28" fill="none" stroke-width="2.8"/><path d="M1 25L10 21L15 12L19 24L25 18L31 21" stroke="#006681" fill="none" stroke-width="2.8"/></svg>Croatia in the news</div>
+<nav><a href="#research">Research</a><a href="#downloads">Downloads</a><a href="https://github.com/lusiki/geoPolitico_index">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">Research preview &nbsp; / &nbsp; Jan 2021 – Oct 2026</div>
+<h1>Geopolitical news in Croatia</h1>
+<p>Explore how 9.14 million Croatian web stories compare with global newspaper coverage. Follow two wars, shifts in trade policy and the changing mix of news.</p></div>
+<a class="primary" href="https://github.com/lusiki/geoPolitico_index/blob/main/paper/working-paper.pdf">Read the paper <span>↗</span></a>
+</section>
+<section aria-label="Monthly index explorer">
+<div class="modebar">
+<div id="tabs" role="group" aria-label="Series comparison">
+<button data-view="index" aria-pressed="true">Croatia &amp; world</button>
+<button data-view="split" aria-pressed="false">Croatian coverage</button>
+<button data-view="threat" aria-pressed="false">Threats &amp; acts</button>
+<button data-view="trade" aria-pressed="false">Sanctions &amp; trade</button>
+</div>
+<select id="scale" aria-label="Scale"><option value="common">Period average = 100</option><option value="index">Original indices</option><option value="pct">Share of news (%)</option></select>
+</div>
+<div id="chartheading"></div>
+<div id="legend"><span style="color:var(--red)" id="legendA"></span><span style="color:var(--sea)" id="legendB"></span><span class="band">Croatian data transition, Jan–Jun 2024</span></div>
+<div class="plot">
+<svg id="chart" role="img" aria-labelledby="chartheading" aria-describedby="desc"></svg>
+<div id="tip" hidden></div></div>
+<input id="slider" type="range" min="0" max="69" value="69" aria-label="Select month">
+<div class="reading" aria-live="polite">
+<div><small>Selected month</small><div class="pages"><strong id="month"></strong><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div></div>
+<div><small id="la"></small><b style="color:var(--red)" id="va"></b></div>
+<div><small id="lb"></small><b style="color:var(--sea)" id="vb"></b></div>
+<div><small>Eligible Croatian stories</small><b id="hits"></b></div></div>
+<p id="desc"></p>
+<div class="jumps"><span>Jump to</span><button data-pos="14">Mar 2022</button><button data-pos="33">Oct 2023</button><button data-pos="51">Apr 2025</button><button data-pos="62">Mar 2026</button><button data-pos="69">Latest month</button></div>
+</section>
+<div class="lower">
+<section id="research">
+<div class="eyebrow">From the working paper</div>
+<h2 style="margin-top:9px">Two wars, two peaks</h2>
+<p>Geopolitical stories made up 23.52% of Croatian coverage in March 2022 and 11.70% in March 2026. The global shares were nearly equal. All 22 outlets in a consistent Croatian panel recorded the higher share in 2022.</p>
+<p>In April 2025, Croatia’s broad index rose as global coverage fell. Remove stories that qualified only through economic terms and both series fell. The distinction matters for tracking trade policy and conflict separately.</p>
+<a class="border" href="https://github.com/lusiki/geoPolitico_index/blob/main/METHODS.md">How the indices work ↗</a>
+</section>
+<section id="downloads"><h2>Data and downloads</h2>
+<a class="row" id="monthly" download="indices_monthly.csv" href="https://github.com/lusiki/geoPolitico_index/releases/download/v0.1.0/indices_monthly.csv">Monthly indices <span>70 months &nbsp; CSV ↓</span></a>
+<a class="row" data-file="indices_daily.csv">Daily indices <span>2,130 days &nbsp; CSV ↓</span></a>
+<a class="row" data-file="sanctions_trade_monthly.csv">Sanctions and trade <span>CSV ↓</span></a>
+<a class="row" data-file="working-paper.pdf">Working paper <span>9 pages &nbsp; PDF ↓</span></a>
+<a class="row" data-file="working-paper.docx">Editable paper <span>Word ↓</span></a>
+<a class="row" data-file="geopolitical_news.pdf">Print comparison chart <span>PDF ↓</span></a>
+<a class="row" data-file="croatia-geopolitical-news-v0.1.0.zip">Complete research package <span>Code and data &nbsp; ZIP ↓</span></a>
+</section>
+</div>
+<noscript>Enable JavaScript to explore the chart. The <a href="https://github.com/lusiki/geoPolitico_index/releases/tag/v0.1.0">release page</a> provides all files directly.</noscript>
+</main>
+<footer><p>Exploratory measures of media attention. Independent validation is pending. The archive changed in 2024. The transition months appear in the chart and are excluded from the paper’s main estimates.</p>
+<p>Sources include Croatian online news from Determ and Dario Caldara and Matteo Iacoviello’s <a href="https://www.matteoiacoviello.com/gpr.htm">global GPR</a> (9 November 2026 snapshot, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The project aligns and rescales monthly observations. <a href="https://github.com/lusiki/geoPolitico_index/blob/main/SOURCES.md">Sources and reuse</a>.</p></footer>
+<script id="data" type="text/plain">month,regime,hgr_common,gpr_common,hgr_index,gpr_index,hgr_pct,gpr_pct,eligible,hgr_hits,hgr_reference_pct,security_pct,threat_pct,act_pct,economic_pct,conflict_only_pct,economic_only_pct,mixed_pct,security_masked_pct,st_per1000,sanctions_per1000,trade_per1000,trade_and_sanctions_per1000,gprt_index,gpra_index
+2021-01-01,R0,37.19240092,56.73074101,37.23492104,77.41870117,2.17568293,2.32208419,115458,2512,5.84312487,1.95222505,0.46856866,1.71404320,0.30660500,1.86907793,0.22345788,0.08314712,1.93317050,3.04006652,2.19127302,0.87477698,0.02598347,98.47562408,48.28748703
+2021-02-01,R0,32.21956588,54.19393826,32.25640081,73.95680237,1.88478178,2.21824861,125744,2370,5.84312487,1.63268228,0.36025576,1.43068457,0.37775162,1.50703016,0.25209950,0.12565212,1.62472961,3.74570556,3.25264029,0.50897061,0.01590533,94.48355865,46.32677841
+2021-03-01,R0,29.04282723,57.61012185,29.07603037,78.61876678,1.69894876,2.35807872,144972,2463,5.84312487,1.47269818,0.29316006,1.30232045,0.28419281,1.41475595,0.22625059,0.05794222,1.46580029,2.82123445,1.75206247,1.08986563,0.02069365,100.85202026,49.41804123
+2021-04-01,R0,33.71882111,64.60628807,33.75737007,88.16622162,1.97248529,2.64444351,133892,2641,5.84312487,1.83954232,0.61990261,1.51465360,0.21211125,1.76037403,0.13294297,0.07916828,1.83207361,2.11364383,1.84477041,0.27634213,0.00746871,109.58695984,67.87379456
+2021-05-01,R0,45.84611944,68.15360525,45.89853290,93.00713348,2.68190859,2.78964114,137253,3681,5.84312487,2.49029165,0.57339366,2.26005989,0.26520367,2.41670492,0.19161694,0.07358673,2.48664874,2.63017930,2.34603251,0.29871843,0.01457163,120.78283691,52.62611389
+2021-06-01,R0,35.64757433,54.31874031,35.68832833,74.12712097,2.08531359,2.22335696,119934,2501,5.84312487,1.88603732,0.47359381,1.61839011,0.26514583,1.82016776,0.19927627,0.06586956,1.88520353,2.64312038,2.15118315,0.49193723,0.00000000,92.54654694,46.34864044
+2021-07-01,R0,29.88103614,42.80946816,29.91519756,58.42076874,1.74798235,1.75226319,128491,2246,5.84312487,1.62890786,0.28328832,1.51761602,0.15020507,1.59777728,0.11907449,0.03113059,1.62501654,1.50205073,1.33861516,0.17121822,0.00778265,64.03631592,50.71583176
+2021-08-01,R0,65.87628125,65.57379805,65.95159415,89.48654938,3.85363400,2.68404531,119290,4597,5.84312487,3.72872831,0.63039651,3.45795959,0.18777768,3.66585632,0.12490569,0.06287199,3.72537514,1.85262805,1.68496940,0.21795624,0.05029759,103.20159149,76.48285675
+2021-09-01,R0,37.40926086,59.13298519,37.45202890,80.69696808,2.18836882,2.42041206,131285,2873,5.84312487,2.07259017,0.48901245,1.82427543,0.15538713,2.03298168,0.11577865,0.03960849,2.06649655,1.53863732,1.30250981,0.24374453,0.00761702,92.04731750,67.94027710
+2021-10-01,R0,33.17306853,57.91090258,33.21099356,79.02923584,1.94055982,2.37039018,136507,2649,5.84312487,1.79771001,0.52085241,1.51860344,0.17581516,1.76474467,0.14284982,0.03296534,1.79771001,1.70687218,1.32593933,0.38093285,0.00000000,93.80802917,61.14911270
+2021-11-01,R0,40.79268862,63.43598788,40.83932475,86.56914520,2.38629274,2.59654117,134644,3213,5.84312487,2.15234247,0.56965034,1.90056742,0.35129675,2.03499599,0.23395027,0.11734648,2.15085707,3.49068655,3.10448293,0.40105760,0.01485399,121.50095367,39.74269104
+2021-12-01,R0,39.91609980,77.19483344,39.96173378,105.34542084,2.33501401,3.15971375,133875,3126,5.84312487,2.17142857,0.67002801,1.90401494,0.30476190,2.03025210,0.16358543,0.14117647,2.16993464,2.98786181,2.53968254,0.45564893,0.00746965,155.31025696,47.65493393
+2022-01-01,R0,60.08340717,101.61800940,60.15209738,138.67498779,3.51476216,4.15939522,123593,4344,5.84312487,3.21377424,1.23065222,2.79384755,0.61168513,2.90307704,0.30098792,0.31069721,3.20568317,5.97121196,5.56665831,0.45310009,0.04854644,199.48751831,63.25152969
+2022-02-01,R0,167.40030866,158.39662439,167.59168864,216.15901184,9.79259164,6.48343897,124778,12219,5.84312487,9.12500601,2.58218596,8.42135633,1.89536617,7.89722547,0.66758563,1.22778054,9.12260174,18.82543397,18.29649457,0.68922406,0.16028467,320.60586548,105.21830750
+2022-03-01,R0,401.98528395,233.72322497,402.44485261,318.95492554,23.51535528,9.56668282,143957,33852,5.84312487,22.38307272,3.77612759,21.76830581,3.91089006,19.60446522,1.13228256,2.77860750,22.38307272,38.76852116,37.88631327,1.61853887,0.73633099,403.71362305,250.95585632
+2022-04-01,R0,229.86265630,140.06550756,230.12544620,191.14309692,13.44651718,5.73311567,130584,17559,5.84312487,12.63554494,2.06150830,12.23733382,2.18786375,11.25865343,0.81097225,1.37689150,12.63477915,21.47276849,21.18176806,0.96489616,0.67389573,221.91055298,184.41781616
+2022-05-01,R0,178.97048538,104.24391985,179.17509294,142.25848389,10.46942442,4.26687813,134143,14044,5.84312487,9.46303572,1.53343820,9.15962816,2.01501383,8.45441059,1.00638870,1.00862512,9.45259909,19.77740173,18.81574141,1.31948741,0.35782709,166.42456055,140.13734436
+2022-06-01,R0,142.21933779,95.77948027,142.38192969,130.70732117,8.31955395,3.92041445,125187,10415,5.84312487,7.61021512,1.19421346,7.23397797,1.59441476,6.72513919,0.70933883,0.88507593,7.60382468,15.84030291,15.30510357,0.91862574,0.38342639,160.72695923,114.81468964
+2022-07-01,R0,98.18849976,85.86458537,98.30075351,117.17676544,5.74383578,3.51458120,127145,7303,5.84312487,5.39384168,0.85807543,5.14923906,0.77313304,4.97070274,0.34999410,0.42313894,5.39384168,7.21223800,6.76393094,0.47976719,0.03146014,141.24293518,97.83872986
+2022-08-01,R0,125.18741220,97.35927514,125.33053239,132.86322021,7.32321951,3.98507810,118254,8660,5.84312487,7.02132697,2.00162362,6.47927343,0.70526156,6.61795795,0.30189254,0.40336902,7.01963570,6.64670963,6.46912578,0.20295297,0.02536912,159.38302612,111.15857697
+2022-09-01,R0,114.00611751,96.71636930,114.13645472,131.98587036,6.66913557,3.95876288,129612,8644,5.84312487,6.33120390,1.91494615,5.79421658,0.74298676,5.92614881,0.33793167,0.40505509,6.33120390,7.26013023,6.73548745,0.57093479,0.04629201,170.31179810,108.62807465
+2022-10-01,R0,151.69535319,104.90630380,151.86877852,143.16241455,8.87388237,4.29399061,132535,11761,5.84312487,8.28762214,2.29071566,7.78058626,1.13856717,7.73531520,0.58626023,0.55230694,8.28535858,10.94805146,10.76696722,0.24899083,0.06790659,185.28430176,112.67502594
+2022-11-01,R0,126.22972267,85.52715503,126.37403448,116.71628571,7.38419264,3.50076962,123006,9083,5.84312487,6.97852137,1.45521357,6.65739883,0.77801083,6.60618181,0.40567127,0.37233956,6.97283059,7.45492090,6.92649139,0.56094825,0.03251874,143.04655457,98.68260956
+2022-12-01,R0,107.55108482,81.48196356,107.67404233,111.19593811,6.29152875,3.33519316,122355,7698,5.84312487,5.88778554,1.11560623,5.54288750,0.73392996,5.55759879,0.40374321,0.33018675,5.88288178,7.02872788,6.26864452,0.84181276,0.08172939,119.13852692,109.77221680
+2023-01-01,R0,115.42936192,76.40462437,115.56132625,104.26704407,6.75239260,3.12736917,118595,8008,5.84312487,6.32573043,1.13073907,6.05590455,0.78839749,5.96399511,0.42666217,0.36173532,6.31982799,7.76592605,6.98174459,0.88536616,0.10118470,113.02135468,94.62993622
+2023-02-01,R0,119.41668817,88.66204766,119.55321100,120.99437714,6.98564341,3.62908602,113676,7941,5.84312487,6.65487878,1.33801330,6.29068581,0.76269397,6.22294944,0.33076463,0.43192934,6.65311939,7.48618882,7.00235758,0.64217601,0.15834477,147.05015564,103.02875519
+2023-03-01,R0,104.44421587,77.22015382,104.56362146,105.37997437,6.10978297,3.16075015,128417,7846,5.84312487,5.82633140,1.15794638,5.46422981,0.56612442,5.54365855,0.28345157,0.28267285,5.82477398,5.60673431,4.79687269,0.83322302,0.02336139,125.08584595,86.75404358
+2023-04-01,R0,90.85646523,78.26778966,90.96033665,106.80965424,5.31492605,3.20363164,113868,6052,5.84312487,5.09186075,1.01608880,4.74496786,0.41627147,4.89865458,0.22306530,0.19320617,5.09098254,3.96950855,3.44258264,0.63231110,0.10538518,118.16682434,93.24841309
+2023-05-01,R0,82.57006962,79.48276020,82.66446765,108.46768188,4.83018807,3.25336242,123784,5979,5.84312487,4.64195696,0.79089382,4.36082208,0.36030505,4.46988302,0.18823111,0.17207394,4.63953338,3.58689330,3.12641375,0.49279390,0.03231435,122.47150421,92.75943756
+2023-06-01,R0,94.80708380,80.99320507,94.91547176,110.52894592,5.54602954,3.31518745,123638,6857,5.84312487,5.38992866,1.12263220,5.01625714,0.31139294,5.23463660,0.15610088,0.15529206,5.38831104,2.97643119,2.70143483,0.29117262,0.01617626,129.40652466,95.27890778
+2023-07-01,R0,79.27949088,78.73613225,79.37012696,107.44878387,4.63769563,3.22280169,120189,5574,5.84312487,4.38975281,0.89858473,4.15595437,0.40852324,4.22917239,0.24794282,0.16058042,4.38559269,4.05195151,3.33641182,0.74882061,0.03328092,123.80915070,91.76800537
+2023-08-01,R0,80.17441243,74.11405898,80.26607163,101.14118195,4.69004680,3.03361249,114114,5352,5.84312487,4.51215451,0.77904552,4.21771211,0.33037138,4.35967541,0.17789228,0.15247910,4.50689661,3.28618750,2.75163433,0.54331633,0.00876317,117.60943604,83.60504913
+2023-09-01,R0,83.80537842,72.27744309,83.90118871,98.63481140,4.90245123,2.95843673,115942,5684,5.84312487,4.69027617,0.77625019,4.47551362,0.40968760,4.49276362,0.21217505,0.19751255,4.67733867,4.04512601,2.73412568,1.32825033,0.01725000,125.65179443,68.46591949
+2023-10-01,R0,165.53135607,145.00729796,165.72059938,197.88700867,9.68326156,5.93539143,124235,12030,5.84312487,9.53435022,1.64446412,9.27274923,0.32840987,9.35485169,0.14891134,0.17949853,9.53354530,3.14726124,2.72065038,0.45075864,0.02414778,205.04005432,221.80393982
+2023-11-01,R0,102.92168469,114.82351697,103.03934965,156.69613647,6.02071787,4.69991875,121248,7300,5.84312487,5.85329243,0.80908551,5.64792821,0.28536553,5.73535234,0.16742544,0.11794009,5.85246767,2.74643705,2.49076273,0.32165479,0.06598047,143.49435425,189.55439758
+2023-12-01,R0,82.74391537,104.25929730,82.83851214,142.27946472,4.84035771,4.26750755,118421,5732,5.84312487,4.68413542,0.89426706,4.43755753,0.28542235,4.55493536,0.15622229,0.12920006,4.68160208,2.79511235,2.16177874,0.70933365,0.07600003,136.17839050,173.96380615
+2024-01-01,R1,87.91501826,117.51832309,84.06317528,160.37365723,5.14285714,4.81022167,140525,7227,6.11784783,5.01191959,1.05532823,4.80199253,0.29745597,4.84540117,0.13093756,0.16651841,5.00907312,2.90339797,2.35545277,0.59064223,0.04269703,140.83609009,208.47114563
+2024-02-01,R1,79.05468732,107.42395463,75.59104426,146.59817505,4.62454506,4.39704227,140403,6493,6.11784783,4.44078830,0.86892730,4.21429742,0.37392363,4.25062143,0.18375676,0.19016688,4.43865160,3.70362457,3.09822440,0.61964488,0.01424471,140.24467468,171.18118286
+2024-03-01,R1,68.15519512,97.61570588,65.16909427,133.21316528,3.98694602,3.99557424,156887,6255,6.11784783,3.81229802,0.73938567,3.58474571,0.26643380,3.72051222,0.17464800,0.09178581,3.80974842,2.50498767,1.58075558,0.93060611,0.00637401,121.53968048,151.81399536
+2024-04-01,R1,67.17146673,120.13704574,64.22846623,163.94734192,3.92939983,4.91741037,137960,5421,6.11784783,3.72281821,0.92490577,3.53000870,0.38416932,3.54523050,0.20658162,0.17758771,3.71774427,3.75471151,3.21107567,0.57262975,0.02899391,170.69799805,165.99069214
+2024-05-01,R1,70.20787186,95.64358199,67.13183657,130.52186584,4.10702361,3.91485190,137764,5658,6.11784783,3.90668099,0.68522981,3.73537354,0.36729479,3.73972881,0.20034261,0.16695218,3.89143753,3.62939520,2.23570744,1.50256961,0.10888186,131.44712830,133.15429688
+2024-06-01,R1,68.44927120,82.87194004,65.45028592,113.09279633,4.00414890,3.39208722,129191,5173,6.11784783,3.74406886,0.92808323,3.45921930,0.41566363,3.58848527,0.26008004,0.15558359,3.71310695,3.84701721,2.20603602,1.74934786,0.10836668,125.71302795,109.73841095
+2024-07-01,R2,65.26747511,67.70495630,62.40789468,92.39487457,3.81802003,2.77127719,132608,5063,6.11784783,3.58877292,0.59951134,3.41985401,0.32954271,3.48847732,0.22924710,0.10029561,3.57896959,3.28034508,1.76459942,1.51574566,0.00000000,95.16027832,95.11029816
+2024-08-01,R2,83.01864257,103.30346021,79.38132574,140.97506714,4.85642871,4.22838354,116423,5654,6.11784783,4.70439690,0.98605946,4.50254675,0.23019506,4.62623365,0.15203182,0.07816325,4.70010221,2.05285897,1.27122648,0.85893681,0.07730431,124.80498505,165.17947388
+2024-09-01,R2,84.14387357,95.52407469,80.45725670,130.35877991,4.92225253,3.90996027,123541,6081,6.11784783,4.75793461,1.07656567,4.55233485,0.27278393,4.64946860,0.16431792,0.10846602,4.75388737,2.63070560,1.84554116,0.80135340,0.01618896,134.03704834,135.55461121
+2024-10-01,R2,103.22559234,95.76621139,98.70294329,130.68920898,6.03849587,3.91987133,135547,8185,6.11784783,5.77290534,1.23056947,5.55305540,0.42642036,5.61207552,0.26559053,0.16082982,5.75446155,4.17567338,2.58213018,1.60092071,0.00737751,128.40969849,142.81838989
+2024-11-01,R2,93.00786311,94.45632000,88.93288602,128.90164185,5.44077864,3.86625528,132334,7200,6.11784783,5.11584325,1.26951502,4.85816192,0.51007300,4.93070564,0.32493539,0.18513761,5.07503741,4.96471051,2.00250880,3.00754152,0.04533982,139.14866638,127.42887115
+2024-12-01,R2,78.80242764,104.32303220,75.34983689,142.36643982,4.60978836,4.27011633,136080,6273,6.11784783,4.28938859,0.84215168,4.09171076,0.51881246,4.09097590,0.32039976,0.19841270,4.26660788,5.00440917,3.18930041,1.88124633,0.06613757,128.26246643,164.81373596
+2025-01-01,R2,81.72225368,82.97479426,78.14173586,113.23315430,4.78059249,3.39629722,133268,6371,6.11784783,3.98370201,0.64531620,3.78260348,1.12780262,3.65278987,0.79689048,0.33091215,3.94918510,11.07542696,6.67827235,5.07998919,0.68283459,117.08644104,109.50493622
+2025-02-01,R2,104.89323605,100.37639625,100.29752210,136.98059082,6.13604978,4.10857391,128894,7909,6.11784783,5.19884556,0.94341086,4.85127314,1.42675377,4.70929601,0.93720421,0.48954955,4.97695781,14.18219622,3.94122302,10.38062284,0.13964963,138.76765442,140.78715515
+2025-03-01,R2,121.82211123,128.89651115,116.48468819,175.90112305,7.12635597,5.27594995,139384,9933,6.11784783,6.21161683,1.40044768,5.66349079,1.63433393,5.49202204,0.91473914,0.71959479,5.92894450,16.17832750,3.63743328,13.02158067,0.48068645,195.67752075,159.82244873
+2025-04-01,R2,134.45309681,103.45694354,128.56226919,141.18452454,7.86524399,4.23466587,134020,10541,6.11784783,5.45888673,1.36621400,5.04178481,3.77480973,4.09043426,2.40635726,1.36845247,4.70899866,37.70332786,3.05924489,35.18877779,0.54469482,159.26712036,132.46760559
+2025-05-01,R2,104.04937048,122.38354074,99.49062903,167.01306152,6.08668529,5.00936317,141062,8586,6.11784783,5.16510471,1.17324297,4.82482880,1.64324907,4.44343622,0.92158058,0.72166849,4.98575095,16.37577803,6.13914449,10.39259333,0.15595979,205.81001282,148.81414795
+2025-06-01,R2,138.89853271,163.07550688,132.81293607,222.54414368,8.12529333,6.67495346,132106,10734,6.11784783,7.65294536,3.57515934,7.09506003,0.80995564,7.31533768,0.47234796,0.33760768,7.59314490,8.03899899,3.69400330,4.62507380,0.28007812,288.10675049,183.69570923
+2025-07-01,R2,97.43164570,97.18115293,93.16284830,132.62013245,5.69956129,3.97778726,136993,7808,6.11784783,4.54621769,1.10443599,4.24547240,1.73439519,3.96516610,1.15334360,0.58105159,4.43234326,17.25635616,5.41633514,12.70867855,0.86865752,154.11364746,118.53598785
+2025-08-01,R2,134.56773814,101.84772763,128.67188771,138.98846436,7.87195029,4.16879797,117798,9273,6.11784783,6.88042242,1.26063261,6.53321788,1.62396645,6.24798384,0.99152787,0.63243858,6.84391925,16.22268629,6.73186302,10.25484304,0.76401976,160.41519165,121.73105621
+2025-09-01,R2,120.37087518,92.87274483,115.09703551,126.74058533,7.04146149,3.80143690,131592,9266,6.11784783,6.38792632,1.39142197,5.96996778,1.11404949,5.92741200,0.65353517,0.46051432,6.36968813,11.09489939,6.88491702,5.00030397,0.79032160,142.89134216,115.22395325
+2025-10-01,R2,117.29157356,113.23079687,112.15264811,154.52259827,6.86132835,4.63472605,141168,9686,6.11784783,5.87456081,1.25170010,5.53524878,1.54284257,5.31848578,0.98676754,0.55607503,5.77751332,15.19466168,9.54182251,5.87951944,0.22668027,168.00865173,151.55816650
+2025-11-01,R2,97.41048032,76.62988081,93.14261024,104.57444763,5.69832316,3.13658929,129231,7364,6.11784783,5.08159807,0.95178401,4.72719394,0.87672462,4.82159853,0.61672509,0.25999954,5.05683621,8.62022270,5.76487066,2.97142327,0.11607122,118.36412048,89.12689972
+2025-12-01,R2,103.88163420,97.08301680,99.33024182,132.48622131,6.07687304,3.97377038,133753,8128,6.11784783,5.50492325,1.21268308,5.18119220,0.88222320,5.19464984,0.57194979,0.31027341,5.48025091,8.65027326,6.17556242,2.69900488,0.22429403,146.35893250,123.53462219
+2026-01-01,R2,116.52502605,123.25665411,111.41968553,168.20457458,6.81648681,5.04510117,131402,8957,6.11784783,5.73811662,1.98703216,4.78835939,1.62630706,5.19017975,1.07837019,0.54793687,5.71148080,16.16413753,4.32261305,12.10027245,0.25874796,219.46864319,100.21586609
+2026-02-01,R2,112.44621148,89.12408199,107.51957710,121.62490082,6.57788411,3.64799786,126226,8303,6.11784783,5.75554957,2.00117250,5.03462044,1.22003391,5.35785021,0.82233454,0.39769936,5.73178268,11.89929175,5.22871675,6.77356488,0.10298988,158.19815063,82.99718475
+2026-03-01,R2,200.05051182,241.94638992,191.28564802,330.17681885,11.70256486,9.90327072,148429,17370,6.11784783,11.31652170,3.02029927,10.96888074,0.74311624,10.95944863,0.38604316,0.35707308,11.31315309,7.16167326,4.76322013,2.49277432,0.09432119,319.20397949,450.36035156
+2026-04-01,R2,147.80987581,185.69525664,141.33384425,253.41262817,8.64658952,7.60081768,139130,12030,6.11784783,8.34543233,2.26622583,7.89693093,0.57212679,8.07446273,0.30115719,0.27096960,8.33824481,5.52001725,3.75907425,1.83281823,0.07187522,272.75134277,310.51516724
+2026-05-01,R2,104.48921894,149.32308608,99.91120630,203.77664185,6.11241556,6.11204386,145229,8877,6.11784783,5.71304629,1.58714857,5.37840239,0.66928781,5.44312775,0.39936927,0.26991854,5.69927494,6.57582163,3.82843647,2.78869923,0.04131406,234.51147461,213.57711792
+2026-06-01,R2,94.50564600,130.43440829,90.36504617,177.99983215,5.52839601,5.33889866,139914,7735,6.11784783,5.20105207,1.30151379,4.88228483,0.58178595,4.94661006,0.32734394,0.25444201,5.19890790,5.74638707,3.77374673,2.02267107,0.05003073,212.19248962,184.13058472
+2026-07-01,R2,85.26052194,123.60947354,81.52498108,168.68605042,4.98757428,5.05954266,138825,6924,6.11784783,4.57986674,1.15973348,4.27588691,0.61084099,4.37673330,0.40770755,0.20313344,4.57410409,5.97875023,2.98217180,3.09022150,0.09364308,192.27877808,181.61666870
+2026-08-01,R2,90.19333970,92.14383008,86.24167604,125.74585724,5.27613450,3.77160120,128977,6805,6.11784783,4.93964040,1.25216124,4.61710227,0.64042426,4.63571024,0.33649410,0.30393016,4.91017778,6.31120277,3.98520666,2.39577599,0.06977988,139.01486206,127.28551483
+2026-09-01,R2,94.70232606,114.26926450,90.55310904,155.93975830,5.53990141,4.67723227,140183,7766,6.11784783,5.14399036,1.06146965,4.87148941,0.70978649,4.83011492,0.39591106,0.31387543,5.11902299,6.99086194,4.06611358,3.16015494,0.23540658,181.25920105,154.39274597
+2026-10-01,R2,82.72985330,110.29777997,79.10518926,150.52000427,4.83953510,4.51467276,148506,7187,6.11784783,4.41935006,0.96629092,4.16279477,0.74138419,4.09815092,0.42018504,0.32119914,4.40588259,7.20509609,4.88869137,2.70696133,0.39055661,156.84356689,167.57229614</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const csv=by('data').textContent.trim();
+const rows=csv.split(/\r?\n/), columns=rows.shift().split(',');
+const values=rows.map(row=>Object.fromEntries(row.split(',').map((x,i)=>[columns[i],i<2?x:Number(x)])));
+const scale=by('scale'), chart=by('chart'), slider=by('slider'), tip=by('tip');
+const date=i=>new Date(values[i].month+'T12:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
+const release='https://github.com/lusiki/geoPolitico_index/releases/download/v0.1.0/';
+document.querySelectorAll('[data-file]').forEach(a=>a.href=release+a.dataset.file);
+by('monthly').href=URL.createObjectURL(new Blob([csv+'\n'],{type:'text/csv;charset=utf-8'}));
+const modes={
+ common:['hgr_common','gpr_common','Croatia (HGR)','Global (GPR)',400,100,'Each series has a mean of 100','Each monthly news share is divided by its own January 2021–October 2026 average. A value of 200 means twice the series’ average share.'],
+ index:['hgr_index','gpr_index','Croatia (HGR)','Global (GPR)',400,100,'Original index points','Global GPR uses 1985–2019 as its base. HGR uses 2021–23 through December 2023 and July 2024–December 2025 thereafter. The base levels differ.'],
+ pct:['hgr_pct','gpr_pct','Croatia (HGR)','Global (GPR)',25,5,'Percent of eligible news','Croatia counts grouped web stories and includes economic measures. Global GPR covers articles in ten newspapers. The source populations and search terms differ.'],
+ split:['security_pct','economic_only_pct','Security incl. mixed','Economic only',25,5,'Percent of eligible Croatian stories','The two shares add to broad HGR coverage. Security includes stories with threats or acts, including those also mentioning economic measures.'],
+ threat:['threat_pct','act_pct','Threats','Acts',25,5,'Percent of eligible Croatian stories','One story can match both threats and acts. These are Croatian keyword matches. The categories need independent human verification.'],
+ trade:['sanctions_per1000','trade_per1000','Sanctions','Trade measures',40,10,'Matches per 1,000 eligible Croatian stories','The categories overlap. For a combined count, add the two and subtract stories matching both. The CSV includes this union and its intersection.']
+};
+let view='index',i=69, sx,sy, mini, m;
+function fmt(number){return number.toFixed(m[4]===400?1:2)+(m[4]===25?'%':'')}
+function render(){
+  m=modes[view==='index'?scale.value:view];
+  const W=chart.clientWidth, H=chart.clientHeight;
+  mini=W<600;
+  const left=mini?15:19, right=W-38, bottom=H-28, top=14;
+  sx=k=>left+(right-left)*k/69;
+  sy=y=>bottom-(bottom-top)*y/(m[4]*1.075);
+  scale.hidden=view!=='index';
+  by('chartheading').innerHTML='<strong>'+m[6]+'</strong> &nbsp; / &nbsp; Monthly';
+  by('la').textContent=by('legendA').textContent=m[2];
+  by('lb').textContent=by('legendB').textContent=m[3];
+  by('desc').textContent=m[7];
+  chart.setAttribute('viewBox','0 0 '+W+' '+H);
+  const t=(x,y,s,anchor='middle',c='#4d626a',bold=false)=>'<text x="'+x+'" y="'+y+'" font-size="'+(mini?11:13)+'" text-anchor="'+anchor+'" fill="'+c+'" font-weight="'+(bold?'600':'400')+'">'+s+'</text>';
+  const line=(x,y,xx,yy,c,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+  let out='<rect x="'+sx(35.5)+'" width="'+(sx(41.5)-sx(35.5))+'" y="5" height="'+(bottom-5)+'" fill="#dfeaec"/>';
+  for(let y=0;y<=m[4];y+=m[5]){
+    out+=line(left,sy(y),right,sy(y),y===0?'#344d55':y===100?'#8aa5aa':'#cedadc')+t(right+7,sy(y)+4,y+(m[4]===25?'%':''),'start');
+  }
+  for(let year=2021;year<=2026;year++) {
+    let x=sx(12*(year-2021));
+    out+=line(x,bottom,x,bottom+4,'#344d55')+t(x,H-6,year);
+  }
+  for(let j of [1,0]){
+    const color=j?'#006681':'#c23d28';
+    let path=values.map((row,k)=>(k?'L':'M')+sx(k).toFixed(2)+','+sy(row[m[j]]).toFixed(2)).join('');
+    out+='<path d="'+path+'" stroke="'+color+'" stroke-width="'+(mini?2:2.8)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  }
+  if(!mini&&view==='index'){
+    for(let [k,txt] of [[14,'Ukraine'],[33,'Israel'],[51,'US tariffs'],[62,'Iran']]){
+      let yy=sy(Math.max(values[k][m[0]],values[k][m[1]]));
+      if(k===14) out+=t(sx(k)+12,yy+6,'Mar 2022 · Ukraine','start','#314954',true);
+      else {
+        const label=Math.max(15,yy-(k===51?80:47));
+        out+=line(sx(k),yy-8,sx(k),label+8,'#718992')+t(sx(k),label,date(k)+' · '+txt,'middle','#314954',true);
+      }
+    }
+  }
+  out+='<g id="pointer"></g><g id="hover"></g>';
+  chart.innerHTML=out;
+  selectMonth(i);
+}
+function marker(k){
+  let x=sx(k),out='<line x1="'+x+'" x2="'+x+'" y1="6" y2="'+sy(0)+'" stroke="#718992" stroke-dasharray="3,4"/>';
+  for(let j of [1,0])out+='<circle cx="'+x+'" cy="'+sy(values[k][m[j]])+'" r="'+(mini?4.3:5.2)+'" fill="'+(j?'#006681':'#c23d28')+'" stroke="white" stroke-width="1.6"/>';
+  return out;
+}
+function clearTip(){tip.hidden=true;by('hover').innerHTML='';by('pointer').style.opacity=1}
+function selectMonth(k){
+  i=Math.max(0,Math.min(69,k));slider.value=i;
+  by('month').textContent=date(i);slider.setAttribute('aria-valuetext',date(i));
+  by('va').textContent=fmt(values[i][m[0]]);by('vb').textContent=fmt(values[i][m[1]]);
+  by('hits').textContent=values[i].eligible.toLocaleString('en-GB');
+  by('prev').disabled=i===0;by('next').disabled=i===69;
+  by('pointer').innerHTML=marker(i);
+  clearTip();
+}
+function closest(e){
+  return Math.max(0,Math.min(69,Math.round(69*(e.clientX-chart.getBoundingClientRect().left-sx(0))/(sx(69)-sx(0)))));
+}
+chart.addEventListener('pointermove',ev=>{
+  if(ev.pointerType==='touch')return;
+  const j=closest(ev);
+  by('hover').innerHTML=marker(j);
+  by('pointer').style.opacity=0;
+  tip.innerHTML='<strong>'+date(j)+'</strong><br>'+m[2]+' &nbsp; '+fmt(values[j][m[0]])+'<br>'+m[3]+' &nbsp; '+fmt(values[j][m[1]]);
+  tip.hidden=false;
+  tip.style.top='12px';
+  tip.style.left=Math.max(0,sx(j)+tip.offsetWidth+15>chart.clientWidth?sx(j)-tip.offsetWidth-12:sx(j)+12)+'px';
+});
+chart.addEventListener('pointerleave',clearTip);
+chart.addEventListener('click',ev=>selectMonth(closest(ev)));
+slider.addEventListener('input',()=>selectMonth(+slider.value));
+by('prev').onclick=()=>selectMonth(i-1);by('next').onclick=()=>selectMonth(i+1);
+document.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>selectMonth(+b.dataset.pos));
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+  view=b.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
+  render();
+});
+scale.onchange=render;
+new ResizeObserver(render).observe(chart);
+render();
+</script>
+</body></html>

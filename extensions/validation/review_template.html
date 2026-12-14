@@ -1,0 +1,25 @@
+<!doctype html><html lang="hr"><meta charset="utf-8"><title>Kodiranje %%WHO%%</title>
+<style>body{margin:2em auto;max-width:780px;padding:0 16px;font:17px/1.5 Georgia;color:#193142}h1{font-size:23px}h3{line-height:1.28}button,select,input{font:15px Arial;padding:7px;max-width:190px}label{display:block;margin:6px auto}button{cursor:pointer}header,footer{font:15px/1.5 Arial;background:#edf3f4;padding:14px}small{display:block;margin-top:8px}article{min-height:180px}#err{color:#8e3211}</style>
+<header><strong>Kodiranje %%WHO%%</strong> &nbsp; <span id="status"></span> <button id="backup">Spremi ocjene</button> <input type="file" id="load" accept=".json"><small>Sadržaj je licenciran. Radite lokalno. Spremite ocjene prije zatvaranja i učitajte ih pri nastavku. Potrebna je zasebna datoteka za svakog kodera.</small><span id="err"></span></header>
+<article id="text"></article>
+<footer>
+<label>Sankcije, embargo ili zamrzavanje imovine <select id="sanctions"></select></label>
+<label>Carine, izvozne zabrane ili trgovinski rat <select id="trade"></select></label>
+<label>Izričita posljedica za hrvatsko gospodarstvo <select id="link"></select></label>
+<label>Bilješka <input id="note" style="max-width:570px;width:75%"></label>
+<button id="prev">Prethodni</button> <button id="next">Sljedeći</button> <button id="empty">Prvi neocijenjeni</button>
+<small>Ocijenite sve prikazane verzije zajedno. Za svaku temu zabilježite najvišu potvrđenu razinu. Slijedite upute za kodiranje. Ako izvadak ne daje dovoljno podataka, označite dvojbu.</small>
+</footer><script>
+const data=%%PAGES%%, who="%%WHO%%", g=id=>document.getElementById(id), fields=['sanctions','trade','link','note'];
+let at=0,ans={},dirty=false;
+for(let f of fields.slice(0,3))for(let v of ['','0','1','2','?']){
+ if(f==='link'&&v==='2')continue;
+ g(f).add(new Option((f==='link'?{'':'Odabir','0':'Ne','1':'Da','?':'Dvojba'}:{'':'Odabir','0':'Nije tema','1':'Usputno','2':'Bitna tema','?':'Dvojba'})[v],v));}
+function done(k){return fields.slice(0,3).every(f=>ans[k]?.[f])}
+function report(){g('status').textContent=(at+1)+' / '+data.length+'   ·   Ocijenjeno '+data.filter(x=>done(x[0])).length+'   '}
+function show(n){at=Math.min(data.length-1,Math.max(0,n));let [k,t]=data[at];g('text').innerHTML=t;for(let f of fields)g(f).value=ans[k]?.[f]??'';report();window.scrollTo(0,0)}
+for(let f of fields)g(f).oninput=()=>{let obj=ans[data[at][0]]??={};obj[f]=g(f).value;dirty=true;report()}
+g('prev').onclick=()=>show(at-1);g('next').onclick=()=>show(at+1);g('empty').onclick=()=>{let n=data.findIndex(x=>!done(x[0]));if(n>=0)show(n)}
+g('backup').onclick=()=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({who,at,ans})],{type:'application/json'}));l.download='ocjene-'+who+'.json';l.click();dirty=false};
+g('load').onchange=async e=>{try{let j=JSON.parse(await e.target.files[0].text());if(j.who!==who||!j.ans||!Object.keys(j.ans).every(i=>data.some(x=>x[0]===i)))throw Error();if(dirty&&!confirm('Zamijeniti nespremljene ocjene?'))return;ans=j.ans;dirty=false;show(j.at)}catch{g('err').textContent='Pogrešna datoteka ili oznaka kodera.'}};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};show(0)</script></html>

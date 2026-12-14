@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the version used and cite Caldara and Iacoviello (2022) separately when using GPR."
+title: "Geopolitical news in Croatia, 2021–2026"
+type: dataset
+authors:
+  - name: "geoPolitico_index"
+version: 0.1.0
+date-released: 2026-12-14
+url: "https://github.com/lusiki/geoPolitico_index/releases/tag/v0.1.0"
+repository-code: "https://github.com/lusiki/geoPolitico_index"
+keywords:
+  - Croatia
+  - media attention
+  - geopolitical risk
+  - consumer expectations
+  - trade policy

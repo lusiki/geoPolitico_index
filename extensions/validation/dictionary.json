@@ -1,0 +1,27 @@
+{
+  "version": "seed-v0.3",
+  "authored_at": "2026-11-09",
+  "status": "provisional, model-authored, human precision not yet evaluated",
+  "normalization": "lowercase, Unicode accent stripping, Ä‘ to d, whitespace collapse",
+  "patterns": {
+    "actor": "\\b(ukrajin[a-z]*|rusij[a-z]*|rusk[a-z]*|putin[a-z]*|zelensk[a-z]*|moskv[a-z]*|kremlj[a-z]*|kijev[a-z]*|izrael[a-z]*|palestin[a-z]*|gaz[aeiu]|hamas[a-z]*|hezbol[a-z]*|iran[a-z]*|teheran[a-z]*|sirij[a-z]*|libanon[a-z]*|jemen[a-z]*|hutij[a-z]*|huti|nato[a-z]*|sjedinjen[a-z]* drzav[a-z]*|americk[a-z]*|trump[a-z]*|biden[a-z]*|washington[a-z]*|kin[aeiou]|kinesk[a-z]*|tajvan[a-z]*|peking[a-z]*|sjevern[a-z]* korej[a-z]*|juzn[a-z]* korej[a-z]*|bjelorus[a-z]*|lukasenko[a-z]*|balkan[a-z]*|kosov[a-z]*|srbij[a-z]*|srpsk[a-z]*|bosn[a-z]*|hercegovin[a-z]*|europsk[a-z]* unij[a-z]*|bruxelles[a-z]*|eu|tursk[a-z]*|erdogan[a-z]*|irak[a-z]*|afganistan[a-z]*|pakistan[a-z]*|indij[a-z]*|saudij[a-z]*|armenij[a-z]*|azerbajdzan[a-z]*|gruzij[a-z]*|gruzin[a-z]*|moldav[a-z]*|transnistr[a-z]*|grenland[a-z]*|hormu[a-z]*|crven[a-z]* mor[a-z]*|suesk[a-z]*|suez[a-z]*|sudan[a-z]*|libij[a-z]*|venezuel[a-z]*|al kaid[a-z]*|isis|islamsk[a-z]* drzav[a-z]*)\\b",
+    "acts": "\\b(rat|rata|ratu|ratom|ratov[a-z]*|ratn[a-z]*|invazij[a-z]*|agresij[a-z]*|bombard[a-z]*|granatir[a-z]*|raket[a-z]*|projektil[a-z]*|zracn[a-z]* udar[a-z]*|ofenziv[a-z]*|okupacij[a-z]*|okupiran[a-z]*|oruzan[a-z]* sukob[a-z]*|terorist[a-z]*|teroriz[a-z]*|primirj[a-z]*|prekid vatr[a-z]*)\\b",
+    "threat": "\\b(prijet[a-z]*|pretnj[a-z]*|napetost[a-z]*|eskalacij[a-z]*|naoruzav[a-z]*|mobilizacij[a-z]*|nuklearn[a-z]*|atoms[a-z]*|vojna vjezb[a-z]*|vojne vjezb[a-z]*|vojni manevar[a-z]*|ultimatum[a-z]*|odvracan[a-z]*|zveckanj[a-z]* oruzj[a-z]*|moguc[a-z]* rat[a-z]*|strah[a-z]* od rat[a-z]*)\\b",
+    "geoeconomy": "\\b(carina|carine|carinu|carinom|carinama|carinsk[a-z]* stop[a-z]*|sankcij[a-z]*|embarg[a-z]*|trgovinsk[a-z]* rat[a-z]*|izvozn[a-z]* zabran[a-z]*|zabran[a-z]* izvoz[a-z]*|zamrzavanj[a-z]* imovin[a-z]*|zamrznut[a-z]* imovin[a-z]*|prekid[a-z]* opskrb[a-z]*|energetsk[a-z]* ovisnost[a-z]*)\\b",
+    "military_context": "\\b(rat[a-z]*|vojsk[a-z]*|vojn[a-z]*|armij[a-z]*|oruzj[a-z]*|oruzan[a-z]*|naoruz[a-z]*|nuklearn[a-z]*|atomsk[a-z]*|raket[a-z]*|projektil[a-z]*|bomb[a-z]*|teror[a-z]*|invazij[a-z]*|agresij[a-z]*|okup[a-z]*|front[a-z]*|hamas[a-z]*|hezbol[a-z]*|hutij[a-z]*|huti|taliban[a-z]*|ekspanzij[a-z]*|teritorij[a-z]*|aneksij[a-z]*|secesij[a-z]*|separat[a-z]*)\\b",
+    "state_attack": "\\b(rusij[a-z]*|izrael[a-z]*|iran[a-z]*|ukrajin[a-z]*|sjedinjen[a-z]* drzav[a-z]*|kin[aeiu]|kinesk[a-z]*).{0,50}\\b(napao|napala|napali|napad[a-z]*).{0,70}\\b(ukrajin[a-z]*|izrael[a-z]*|iran[a-z]*|rusij[a-z]*|tajvan[a-z]*|palestin[a-z]*|gaz[aeiu]|sirij[a-z]*|libanon[a-z]*)\\b",
+    "violence": "\\b(napad[a-z]*|napao|napala|napali|ubijen[a-z]*|poginul[a-z]*|blokad[a-z]*|talac[a-z]*|taoc[a-z]*|taoci|zarobljen[a-z]*)\\b",
+    "figurative": "\\b(rat[a-z]* na terenu|napad[a-z]* na gol|cijen[a-z]* igrac[a-z]*|cijen[a-z]* nogometas[a-z]*|cijen[a-z]* transfer[a-z]*|sankcij[a-z]* disciplinsk[a-z]*|skupo platio|kaznen[a-z-]* pravn[a-z]* sankcij[a-z]*|kaznen[a-z]* sankcij[a-z]*|disciplinsk[a-z]* sankcij[a-z]*|cijen[a-z]* ljubavi|cijen[a-z]* uspjeha)\\b"
+  },
+  "rules": {
+    "geopolitics": "actor AND (strong conflict act OR violence+military context OR threat+military context OR geoeconomy). Uppercase SAD in original window maps to United States actor; lowercase sad alone does not.",
+    "prices": "price OR (energy AND bill) OR (euro AND conversion); food and energy subseries require price hit; fuel-only sensitivity retained separately",
+    "indignation": "prices AND indignation",
+    "placebo": "weather expressions; plausibility control, not an assumed null truth",
+    "media_window": "title plus first 1000 normalized body characters if body length >=300",
+    "public_window": "title plus full normalized text; at least 20 body characters",
+    "exclusions": "Mask figurative phrase and 60 surrounding characters before matching; keep remainder eligible"
+  },
+  "change_reason": "Pre-2026 price diagnostic reading exposed cijenjene and cijenjen (esteemed/valued) as false price hits. Restrict cijena to noun inflections. No 2026 index outcomes or predictive tests inspected. All other patterns unchanged.",
+  "scope": "Geopolitical subset of the original Croatian rules, applied to each eligible copy."
+}
