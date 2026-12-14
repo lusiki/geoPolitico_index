@@ -86,8 +86,8 @@ main,header,footer{padding-left:18px;padding-right:18px}.mast{font-size:17px;gap
 <section class="hero">
 <div><div class="eyebrow">Research preview &nbsp; / &nbsp; Jan 2021 – Oct 2026</div>
 <h1>Geopolitical news in Croatia</h1>
-<p>Explore how 9.14 million Croatian web stories compare with global newspaper coverage. Follow two wars, shifts in trade policy and the changing mix of news.</p></div>
-<a class="primary" href="https://github.com/lusiki/geoPolitico_index/blob/main/paper/working-paper.pdf">Read the paper <span>↗</span></a>
+<p>Compare 9.14 million Croatian story groups with global newspaper coverage. Explore how the choice of topics changes the index.</p></div>
+<a class="primary" href="../paper/working-paper.pdf">Read the paper <span>↗</span></a>
 </section>
 <section aria-label="Monthly index explorer">
 <div class="modebar">
@@ -115,26 +115,29 @@ main,header,footer{padding-left:18px;padding-right:18px}.mast{font-size:17px;gap
 </section>
 <div class="lower">
 <section id="research">
-<div class="eyebrow">From the working paper</div>
+<div class="eyebrow">Šikić Luka and Kunić Tamara · Working paper</div>
 <h2 style="margin-top:9px">Two wars, two peaks</h2>
 <p>Geopolitical stories made up 23.52% of Croatian coverage in March 2022 and 11.70% in March 2026. The global shares were nearly equal. All 22 outlets in a consistent Croatian panel recorded the higher share in 2022.</p>
-<p>In April 2025, Croatia’s broad index rose as global coverage fell. Remove stories that qualified only through economic terms and both series fell. The distinction matters for tracking trade policy and conflict separately.</p>
-<a class="border" href="https://github.com/lusiki/geoPolitico_index/blob/main/METHODS.md">How the indices work ↗</a>
+<p>In four of 62 comparable monthly changes, the broad and security shares moved in opposite directions. April 2025 saw the largest reversal. Trade coverage rose while both Croatian security coverage and the global share fell.</p>
+<a class="border" href="../METHODS.md">How the indices work ↗</a>
 </section>
 <section id="downloads"><h2>Data and downloads</h2>
 <a class="row" id="monthly" download="indices_monthly.csv" href="https://github.com/lusiki/geoPolitico_index/releases/download/v0.1.0/indices_monthly.csv">Monthly indices <span>70 months &nbsp; CSV ↓</span></a>
-<a class="row" data-file="indices_daily.csv">Daily indices <span>2,130 days &nbsp; CSV ↓</span></a>
-<a class="row" data-file="sanctions_trade_monthly.csv">Sanctions and trade <span>CSV ↓</span></a>
-<a class="row" data-file="working-paper.pdf">Working paper <span>9 pages &nbsp; PDF ↓</span></a>
-<a class="row" data-file="working-paper.docx">Editable paper <span>Word ↓</span></a>
-<a class="row" data-file="geopolitical_news.pdf">Print comparison chart <span>PDF ↓</span></a>
-<a class="row" data-file="croatia-geopolitical-news-v0.1.0.zip">Complete research package <span>Code and data &nbsp; ZIP ↓</span></a>
+<a class="row" href="../data/indices_daily.csv" download>Daily indices <span>2,130 days &nbsp; CSV ↓</span></a>
+<a class="row" href="../data/sanctions_trade_monthly.csv" download>Sanctions and trade <span>CSV ↓</span></a>
+<a class="row" href="../paper/working-paper.pdf">Working paper <span>PDF ↓</span></a>
+<a class="row" href="../paper/working-paper.docx" download>Editable paper <span>Word ↓</span></a>
+<a class="row" href="../paper/working-paper.tex">Manuscript source <span>LaTeX ↗</span></a>
+<a class="row" href="../paper/sanctions-trade.pdf">Sanctions and trade study <span>PDF ↓</span></a>
+<a class="row" href="../figures/geopolitical_news.pdf">Print comparison chart <span>PDF ↓</span></a>
+<a class="row" href="../REPLICATION.md">Guide to the results <span>Data and code ↗</span></a>
+<a class="row" href="https://github.com/lusiki/geoPolitico_index/releases/tag/v0.1.0">Original research archive <span>v0.1.0 ↗</span></a>
 </section>
 </div>
-<noscript>Enable JavaScript to explore the chart. The <a href="https://github.com/lusiki/geoPolitico_index/releases/tag/v0.1.0">release page</a> provides all files directly.</noscript>
+<noscript>Enable JavaScript to explore the chart or open the <a href="https://github.com/lusiki/geoPolitico_index">research repository</a> for the current files.</noscript>
 </main>
 <footer><p>Exploratory measures of media attention. Independent validation is pending. The archive changed in 2024. The transition months appear in the chart and are excluded from the paper’s main estimates.</p>
-<p>Sources include Croatian online news from Determ and Dario Caldara and Matteo Iacoviello’s <a href="https://www.matteoiacoviello.com/gpr.htm">global GPR</a> (9 November 2026 snapshot, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The project aligns and rescales monthly observations. <a href="https://github.com/lusiki/geoPolitico_index/blob/main/SOURCES.md">Sources and reuse</a>.</p></footer>
+<p>Sources include Croatian online news from Determ and Dario Caldara and Matteo Iacoviello’s <a href="https://www.matteoiacoviello.com/gpr.htm">global GPR</a> (9 November 2026 snapshot, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The project aligns and rescales monthly observations. <a href="../SOURCES.md">Sources and reuse</a>.</p></footer>
 <script id="data" type="text/plain">__MONTHLY_CSV__</script>
 <script>
 'use strict';
@@ -144,8 +147,14 @@ const rows=csv.split(/\r?\n/), columns=rows.shift().split(',');
 const values=rows.map(row=>Object.fromEntries(row.split(',').map((x,i)=>[columns[i],i<2?x:Number(x)])));
 const scale=by('scale'), chart=by('chart'), slider=by('slider'), tip=by('tip');
 const date=i=>new Date(values[i].month+'T12:00:00Z').toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});
-const release='https://github.com/lusiki/geoPolitico_index/releases/download/v0.1.0/';
-document.querySelectorAll('[data-file]').forEach(a=>a.href=release+a.dataset.file);
+// The extracted archive has sibling directories. GitHub Pages serves docs/ alone.
+if (location.hostname === 'lusiki.github.io') {
+  document.querySelectorAll('a[href^="../"]').forEach(a => {
+    const path = a.getAttribute('href').slice(3);
+    const mode = /\.(md|tex)$/.test(path) ? 'blob' : 'raw';
+    a.href = 'https://github.com/lusiki/geoPolitico_index/'+mode+'/HEAD/'+path;
+  });
+}
 by('monthly').href=URL.createObjectURL(new Blob([csv+'\n'],{type:'text/csv;charset=utf-8'}));
 const modes={
  common:['hgr_common','gpr_common','Croatia (HGR)','Global (GPR)',400,100,'Each series has a mean of 100','Each monthly news share is divided by its own January 2021–October 2026 average. A value of 200 means twice the series’ average share.'],

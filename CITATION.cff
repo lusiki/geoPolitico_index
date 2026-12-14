@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the version used and cite Caldara and Iacoviello (2022) separately when using GPR."
+message: "Cite the working paper and the dataset version used. Also cite Caldara and Iacoviello (2022) for GPR."
 title: "Geopolitical news in Croatia, 2021–2026"
 type: dataset
 authors:
@@ -8,6 +8,18 @@ version: 0.1.0
 date-released: 2026-12-14
 url: "https://github.com/lusiki/geoPolitico_index/releases/tag/v0.1.0"
 repository-code: "https://github.com/lusiki/geoPolitico_index"
+preferred-citation:
+  type: unpublished
+  title: "Global Shocks and Geopolitical News in Croatia"
+  authors:
+    - family-names: "Šikić"
+      given-names: "Luka"
+    - family-names: "Kunić"
+      given-names: "Tamara"
+  year: 2026
+  month: 12
+  notes: "Working paper, 14 December 2026. Data vintage v0.1.0."
+  url: "https://github.com/lusiki/geoPolitico_index/blob/paper/academic-revision/paper/working-paper.pdf"
 keywords:
   - Croatia
   - media attention

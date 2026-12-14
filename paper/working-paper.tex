@@ -1,0 +1,355 @@
+% Standalone pdfLaTeX source. See README.md for replication and Word export.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=29mm,top=28mm,bottom=28mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,graphicx,booktabs,caption,fancyhdr,placeins,xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage[unicode,colorlinks=true,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{1D496A}
+\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Global Shocks and Geopolitical News in Croatia},
+  pdfauthor={Šikić Luka and Kunić Tamara},
+  pdfsubject={Security, trade policy and consumer expectations, 2021–2026},
+  pdfkeywords={Croatia, geopolitical risk, media attention, sanctions, trade policy, consumer expectations}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Geopolitical News in Croatia}
+\fancyhead[R]{\small Šikić and Kunić}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\linespread{1.085}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{16pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.68}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\captionsetup[table]{position=top}
+\newcommand{\notes}[1]{\par\vspace{4pt}\begin{minipage}{\linewidth}\footnotesize\textit{Notes.} #1\end{minipage}}
+\newcommand{\tabstyle}{\centering\small\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.13}}
+\setlength{\bibsep}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\vspace*{5pt}
+\begin{center}
+{\fontsize{20.5}{24}\selectfont\bfseries Global Shocks and Geopolitical News in Croatia\par}
+\vspace{8pt}
+{\large Security, trade policy and consumer expectations, 2021--2026\par}
+\vspace{18pt}
+{\large Šikić Luka\qquad\qquad Kunić Tamara\par}
+\vspace{6pt}
+Working paper\qquad 14 December 2026
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent When does a domestic news index give a different account of geopolitical events from a global benchmark? We classify 9.14 million story groups from Croatian news websites and separate security reporting from stories that qualify on economic grounds alone. The monthly correlation with global geopolitical risk is 0.92 in 2021--23 and 0.78 from July 2024 to October 2026. A change in archive collection separates the samples. In March 2022 the Croatian share was twice its March 2026 level, although the two global shares were similar. All 22 continuously observed outlets show the same ordering. Adding economic-only stories reverses the direction of four of 62 monthly changes. The largest reversal occurred in April 2025, when trade coverage rose as security coverage fell. Economic-only stories account for 88\% of that month's deviation from the fitted global benchmark and 28\% of residual variation over the later period. Forecasts of the gap between national and household expectations improve in one period and deteriorate in the other. The dictionary awaits independent human validation.
+\end{abstract}
+
+\begin{quote}
+\small\noindent\textit{Keywords}\quad Geopolitical risk, news selection, trade policy, consumer expectations, Croatia\\[2pt]
+\textit{JEL classification}\quad C43, D84, F13, F51
+\end{quote}
+
+\section{Introduction}\label{sec:intro}
+
+In April 2025 the Croatian share of geopolitical news rose by 0.74 percentage points while the corresponding share in an international newspaper benchmark fell by 1.04 points. The apparent disagreement turns on which articles enter the count. In Croatia, the share of stories about threats or acts fell by 0.75 percentage points. Stories with economic terms and no security match gained 1.49 points. A single index would have obscured both the decline in security reporting and the scale of the shift towards trade policy.
+
+A different comparison poses a harder problem. In March 2022, following Russia's invasion of Ukraine, 23.52\% of eligible Croatian stories met the broad definition. In March 2026, during the war in Iran, the share was 11.70\%. The corresponding global shares were 9.57\% and 9.90\%. Most of the Croatian difference survives when we exclude economic-only stories. The same definition that explains the April reversal therefore leaves the much larger contrast between the two March peaks largely intact.
+
+We ask how much of the divergence between domestic and global coverage can be traced to the composition of the domestic index. We hold the Croatian story population fixed and vary the rule for including a story in the numerator. This design allows us to account for the difference between two measures even though we cannot observe what Croatian editors would have published under another country's political or economic circumstances.
+
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/coverage.pdf}
+\caption{Geopolitical coverage relative to each series' own monthly mean}\label{fig:coverage}
+\notes{Each monthly share is divided by its January 2021--October 2026 mean and multiplied by 100. Shading marks the January--June 2024 change in Croatian data collection. The Croatian measure uses grouped web stories from Determ. Global GPR uses newspaper articles from \citet{caldara2022}.}
+\end{figure}
+
+The peaks in Figure~\ref{fig:coverage} coincide more closely in time than in magnitude. We distinguish two questions. How often does the inclusion of economic stories reverse a monthly change? How much does that category contribute to an unusually high or low reading given global coverage? We then test whether the domestic series helps predict the gap between national and household expectations.
+
+\subsection{Related literature}
+
+The distinction between location and subject matters for the interpretation of a national index. \citet{caldara2022} measure geopolitical risk through newspaper references to threats and realised events. Their \href{https://www.matteoiacoviello.com/gpr_country.htm}{country-specific measures} require a reference to the country or one of its major cities. Our geographic criterion is the location of the outlet. A Croatian report about a tariff on Chinese exports can qualify without mentioning Croatia. Work on foreign news selection gives reasons to expect the prominence of the same event to vary across markets \citep{galtung1965}. Geographic proximity, economic links, editorial priorities and differences in archive coverage could all contribute to the two March readings.
+
+Research on Croatia has used domestic news portals to measure uncertainty about economic policy \citep{soric2017}. For the euro area, \citet{euro2026} build a geopolitical measure from local newspapers and construct separate measures of sanctions and shortages. We use a related distinction within one corpus. A story about a tariff already in force may qualify for our trade measure even when the policy is fully specified. By comparison, the newspaper measure of trade policy uncertainty in \citet{trade2020} requires references to uncertainty as well as policy. This difference is important when interpreting a sharp rise in coverage.
+
+\citet{boukes2021} link economic news tone to national and personal evaluations in a panel survey. \citet{coibion2026} compare euro-area expectations around the wars in Ukraine and Iran. We can examine whether news volume predicts Croatian survey balances. Individual exposure, tone and the response to any particular report remain unobserved.
+
+\section{Data and measurement}\label{sec:data}
+
+\subsection{From publications to story groups}
+
+The Determ Media Space Archive supplies the Croatian editorial web records. The source inventory identifies 304 candidate outlets. The revised selection removes duplicate identifiers and repeated normalised URLs within a local calendar day, and excludes sports and entertainment paths. This leaves 9,924,344 eligible publications over 2,130 days, from 1 January 2021 to 31 October 2026. November was incomplete. We apply no weights for circulation, page views or audience size.
+
+We group publications by local day and the first 80 normalised characters of the headline. A missing headline falls back to the item identifier. The resulting 9,137,974 units are proxies for stories. Grouping limits the influence of syndicated copies, but a rewrite can split a story and generic headlines can merge unrelated items. A story can recur on successive days. We also calculate a series that counts eligible publications separately and a series that gives equal weight to continuously observed outlets.
+
+\begin{table}[!htbp]
+\tabstyle
+\caption{Story counts by collection period and mutually exclusive category}\label{tab:sample}
+\input{tables/sample.tex}
+\notes{Eligible includes unmatched stories. A mixed story meets both the security and economic rules. The last column sums the three match categories. The middle period contributes to descriptive totals and plots. The two longer periods provide separate estimation samples.}
+\end{table}
+
+The early sample consists of 36 months from a legacy export. Daily files replaced that export in January 2024. We set aside the first six months of the new system and use July 2024 through October 2026 as the 28-month late sample. No fitted model or first difference crosses either boundary. The split limits comparisons across collection systems. It cannot remove a persistent difference in source coverage, text availability or the way copies are captured.
+
+\subsection{Classification and accounting identities}
+
+The provisional, model-authored dictionary searches each eligible headline and, for bodies of at least 300 characters, the first 1,000 normalised body characters. The pipeline lowercases text, removes accents, normalises whitespace and masks selected figurative expressions. A case-sensitive check recognises the abbreviation \textit{SAD} for the United States. A copy must match an actor or place. It then qualifies through a threat with military context, an act such as an invasion or state attack, violence with military context, or an economic expression such as a sanction, tariff or supply interruption. The terms may occur in different sentences. A story inherits each flag from any eligible copy, so two flags can originate in different versions.
+
+Let $N_t$ denote eligible groups in month $t$, $C_t$ security-only groups, $M_t$ mixed groups and $B_t$ economic-only groups. Summing daily counts before dividing gives the security share $S_t$, economic-only share $E_t$ and broad Croatian measure $H_t$ (HGR in the data),
+\begin{equation}\label{eq:shares}
+ S_t=100\,\frac{C_t+M_t}{N_t},\qquad
+ E_t=100\,\frac{B_t}{N_t},\qquad H_t=S_t+E_t .
+\end{equation}
+We use $T_t$ for the share of all eligible stories that belong to $E_t$ and contain trade terms. Thus $T_t$ is a subset of $E_t$. All economic coverage, including mixed stories, amounts to 74,049 groups. Only 40,598 enter $E_t$. Confusing these numerators would double count the 33,451 mixed groups in Table~\ref{tab:sample}.
+
+\subsection{International benchmark and scaling}
+
+The recent global geopolitical risk index (GPR) of \citet{caldara2022} covers ten English-language newspapers. Its search distinguishes five categories of threats and three of acts. We use the authors' published article percentage for comparisons in percentage points, and the original index $G_t$, with a 1985--2019 average of 100, for the regressions. For daily comparisons we use their separate daily series. We align dates as published without interpolation or smoothing.
+
+The common scale in Figure~\ref{fig:coverage} assigns equal weight to each of the 70 monthly shares. The means are 5.850\% for Croatia and 4.093\% globally. On this scale 200 means twice the sample mean for that corpus. The original Croatian index in the downloads instead uses average daily shares of 5.8431\% in 2021--23 and 6.1178\% in July 2024--December 2025, with the latter applied from January 2024. All Croatian regressions below use percentage shares. This choice avoids interpreting changes in the normalisation as changes in coverage.
+
+\section{Domestic coverage and the global benchmark}\label{sec:benchmark}
+
+\subsection{Agreement across frequencies and definitions}
+
+Monthly changes in the broad share track global GPR closely in both periods (Table~\ref{tab:correlations}). The late correlation of 0.775 in levels, however, falls to 0.574 when March 2026 is omitted. The rank correlation is only 0.471. Large movements account for much of the apparent agreement. A researcher using the index to rank ordinary months would find considerably less agreement than the correspondence between the peaks suggests.
+
+\begin{table}[!htbp]
+\tabstyle
+\caption{Correlations of Croatian news measures with global GPR}\label{tab:correlations}
+\input{tables/correlations.tex}
+\notes{Pearson correlations except for the Spearman rank comparison. Rows without a frequency qualifier use monthly levels. The omitted months are March 2022 and March 2026, respectively. All differences use adjacent observations within the same period. The daily series are unsmoothed. Masking removes trade-war expressions from the security test.}
+\end{table}
+
+The difference between frequencies is particularly sharp. The daily level correlations are 0.670 and 0.421, but correlations between same-date daily changes are slightly negative. Publication deadlines and different time zones can shift reports of the same event across dates. Monthly aggregation can absorb such shifts. The daily data offer little support for using a change in one series as a same-day proxy for the other.
+
+Counting copies separately or giving the 22 panel outlets equal weight leaves the monthly pattern broadly intact. Restricting the Croatian numerator to security raises the late correlation by 0.073. The paired 95\% interval for this difference is $[0.003,0.182]$ with three-month blocks and $[-0.002,0.177]$ with six-month blocks. We resample the two domestic series jointly with GPR, drawing 5,000 circular block samples within each period \citep{politis1991}. With just 28 late observations and a few exceptional events, the intervals describe sensitivity to the resampling scheme. The evidence for a general improvement is weak.
+
+\subsection{The two March peaks}
+
+Security coverage accounts for 11.07 of the 11.81 percentage points separating the two March shares. Economic-only coverage accounts for the remaining 0.75 points, subject to rounding. By construction this comparison spans different collection systems. We therefore ask whether the same outlets also gave more space to geopolitical stories in March 2022.
+
+Each of the 22 outlets with at least 500 eligible publications and 25 active days in every month recorded a higher share in March 2022. The median within-outlet difference was 12.93 percentage points, with differences ranging from 0.77 to 26.12 points (Figure~\ref{fig:outlets}, panel A). Holding outlet membership fixed reduces the scope for entry or exit to explain the ordering. The selection uses the full period, outlets can share syndicated material, and collection practices can change within an outlet. These are paired descriptive comparisons. Treating the outlets as independent trials would overstate the evidence.
+
+\section{When the choice of topics changes the result}\label{sec:split}
+
+\subsection{Monthly reversals}
+
+We first compare the signs of $\Delta H_t$ and $\Delta S_t$ for every adjacent pair of months within a collection period. Since $\Delta H_t=\Delta S_t+\Delta E_t$, the two signs differ precisely when the economic-only movement opposes the security movement and exceeds it in absolute value, apart from ties. There are four strict reversals among 62 comparisons (Table~\ref{tab:reversals}). In two of the four, the absolute security movement is below 0.02 percentage points. The conspicuous case is April 2025.
+
+\begin{table}[!htbp]
+\tabstyle
+\caption{All months in which broad and security coverage moved in opposite directions}\label{tab:reversals}
+\input{tables/reversals.tex}
+\notes{Changes from the previous month in percentage points of each corpus. The selection rule is $\Delta H_t\,\Delta S_t<0$. Trade in E is the contribution of trade matches within the economic-only category. Global is the published GPR article share. Calculations precede rounding.}
+\end{table}
+
+The United States announced reciprocal tariffs on 2 April 2025 \citep{crs2026}. Between March and April the number of eligible Croatian stories fell from 139,384 to 134,020. Security matches fell from 8,658 to 7,316, while economic-only matches rose from 1,275 to 3,225. Of the latter, 3,050 contained trade terms. The broad share rose from 7.126\% to 7.865\% as the global share fell from 5.276\% to 4.235\%.
+
+The narrowest useful subtraction removes only trade stories without a security match. Holding the denominator fixed, $\Delta(H_t-T_t)$ in April was $-0.785$ percentage points. The trade contribution of 1.524 points slightly exceeds the increase in all economic-only coverage because the remaining economic-only share fell. Making this subtraction throughout the sample reverses the broad direction only in January and April 2025. The comparison identifies which terms account for the rise. It cannot establish how many of the stories concerned the US announcement.
+
+Across the 62 pairs, broad Croatian coverage and the global article share move in opposite directions 14 times. Switching to security restores agreement in three of those months and creates one new disagreement, in February 2026. The choice of topics explains the April divergence but leaves most months of disagreement unresolved.
+
+\subsection{A decomposition of departures from the global benchmark}
+
+A change from last month answers a different question from a comparison with other months at the same global GPR level. To construct the latter benchmark, we fit separate ordinary least squares projections for each collection period $p$. For each domestic share $Y$ we estimate
+\begin{equation}\label{eq:projection}
+ Y_t=\alpha_{Y,p}+\beta_{Y,p}\,(G_t/100)+u_{Y,t},
+ \qquad Y\in\{H,S,E,T\},\quad t\in p .
+\end{equation}
+The coefficient measures the difference in domestic percentage points associated with a 100-point difference in GPR. For broad coverage the fitted slopes are 7.87 early and 2.53 late, with $R^2$ of 0.848 and 0.601. The fitted lines combine differences in event composition, source coverage and measurement. The slope comparison does not isolate a change in editorial behaviour.
+
+The same regressors and observations enter every fit. Linearity of least squares then implies $\widehat u_{H,t}=\widehat u_{S,t}+\widehat u_{E,t}$ exactly. Figure~\ref{fig:residuals} shows the two components. In March 2022, security accounted for 2.02 points of a positive 2.10-point residual. In March 2026 the broad residual was also positive, at 1.05 points, even though the Croatian line lay below the global line in Figure~\ref{fig:coverage}. Each line there compares coverage with its own historical mean. Equation~\eqref{eq:projection} instead compares Croatian coverage with the fitted value for that month's GPR.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/residuals.pdf}
+\caption{Security and economic-only contributions to the Croatian residual}\label{fig:residuals}
+\notes{Each series equals observed coverage less the fitted value from equation~\eqref{eq:projection}. Adding the two lines gives the broad residual in percentage points of eligible Croatian stories. Separate projections exclude the shaded transition. Labels mark each component's largest positive residual.}
+\end{figure}
+
+In April 2025 the fitted broad share was 5.878\%, compared with 7.865\% observed. The difference of 1.987 percentage points comprises 0.233 points from security and 1.754 from economic-only coverage. The ratio $1.754/1.987$ gives the 88\% contribution. Its denominator is the April residual. Dividing by the monthly increase of 0.739 points would answer a different question. A ratio computed for a near-zero residual can also be arbitrarily large, so averaging such ratios across months would be misleading.
+
+\subsection{How representative is April?}
+
+We instead allocate the sample variation of the broad residual by multiplying the residual identity by $\widehat u_{H,t}$ and summing within period. Define
+\begin{equation}\label{eq:weights}
+ w_{j,p}=\frac{\sum_{t\in p}\widehat u_{j,t}\widehat u_{H,t}}
+                   {\sum_{t\in p}\widehat u_{H,t}^{\,2}},
+ \qquad j\in\{S,E,T\},\qquad w_{S,p}+w_{E,p}=1 .
+\end{equation}
+Each weight divides the component's covariance with the broad residual by the broad residual variance. Each main weight includes one copy of the covariance between components. Offsetting movements can produce negative weights. This allocation has no causal interpretation.
+
+\begin{table}[!htbp]
+\tabstyle
+\caption{Residual variation attributable to each component, with influential months omitted}\label{tab:weights}
+\input{tables/weights.tex}
+\notes{The correlations $r_H$ and $r_S$ compare the indicated shares with GPR. The final three columns use equation~\eqref{eq:weights}. The trade contribution $w_T$ is included in $w_E$. We refit all projections for each row. The March peak refers to March 2022 early and March 2026 late.}
+\end{table}
+
+Economic-only coverage accounts for 7.3\% of residual variation early and 28.0\% late (Table~\ref{tab:weights}). Trade terms contribute 24.4 points of the latter figure. The late economic weight falls to 17.3\% without April 2025 and rises to 30.9\% without March 2026. A component can explain substantial residual variation while rarely changing the direction of the index.
+
+\subsection{Sanctions and trade inside the economic category}
+
+For the policy comparison we retain mixed stories. A report that mentions both an invasion and an embargo contains evidence about sanctions even if it entered $S_t$ in equation~\eqref{eq:shares}. Counting the union of sanctions and trade terms once gives 72,817 groups. A further 1,232 economic matches concern supply or energy language alone. Figure~\ref{fig:policy} separates the instruments in the union.
+
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/instruments.pdf}
+\caption{Sanctions and trade measures in Croatian news}\label{fig:policy}
+\notes{Bar heights count the union of the two policy flags per 1,000 eligible groups, including stories that also match security terms. The middle segment contains both instruments. Shading marks the change in archive collection. The companion study uses the same union.}
+\end{figure}
+
+The union reached 38.8 per 1,000 in March 2022 and 37.7 in April 2025. Sanctions appeared in 97.7\% of the first month's union and trade terms in 93.3\% of the second. All 22 panel outlets switched from more sanctions than trade matches to the reverse ordering (Figure~\ref{fig:outlets}, panel B).
+
+The companion study, \href{https://github.com/lusiki/geoPolitico_index/blob/v0.1.0/paper/sanctions-trade.pdf}{\textit{Sanctions and Trade Policy in Croatian News}}, reports early monthly correlations of 0.972 with euro-area sanctions intensity and 0.104 with trade policy uncertainty. The late correlations are 0.118 and 0.945, respectively. These results draw on additional workbooks. Appendix~\ref{app:outlets} uses public counts to examine how much trade coverage clustered around April policy dates.
+
+\section{Consumer expectations}\label{sec:survey}
+
+\subsection{Outcome, timing and specification}
+
+Households may find it harder to assess national prospects directly than their own finances. We use the European Commission's seasonally unadjusted Croatian consumer survey balances for the next twelve months. Let $D_t=Q4_t-Q2_t$, where Q4 refers to the general economic situation and Q2 to household finances. A decline in $D_t$ means the national outlook has deteriorated relative to the household outlook. Equal changes in the two balances leave $D_t$ unchanged.
+
+For $Y_t$ equal to either balance or their difference, we estimate
+\begin{equation}\label{eq:survey}
+ \Delta Y_t=a_p+b_p\,\frac{\Delta H_{t-1}}{s_{H,p}}+
+          c_p\,\Delta G_{t-1}+\varepsilon_t .
+\end{equation}
+The previous complete news month avoids including reports published after interviews in the survey month. It can miss responses within the month of an event. The standard deviation $s_{H,p}$ of the lagged change over usable observations is 3.52 percentage points early and 1.68 late. The coefficients therefore correspond to different absolute changes. We use the same observations and controls for both balances. The coefficient on the gap equals the difference between the two balance coefficients, and estimating the gap directly retains their joint uncertainty.
+
+\clearpage
+\begin{table}[!htbp]
+\tabstyle
+\caption{Changes in expectations per standard deviation of lagged Croatian news}\label{tab:survey}
+\input{tables/survey.tex}
+\notes{Estimates are in balance points. The first three rows use the broad share in equation~\eqref{eq:survey}, with 34 early and 26 late observations. The fourth omits March--May outcome rows around each peak, leaving 31 and 23 observations. The fifth adds the lagged change in the gap. The last two substitute security measures. Intervals use two-lag Newey--West standard errors.}
+\end{table}
+
+The early gap coefficient is 2.50 balance points, with an interval spanning zero. The late estimate is $-5.48$. Most of the latter estimate comes from the national balance, which falls by 4.55 points conditional on global news, while the household coefficient is 0.93 (Table~\ref{tab:survey}). Separate estimates do not establish that the coefficients differ across periods. The late estimate is also sensitive to the benchmark. Without GPR it is $-2.21$, and replacing GPR with euro-area risk in the companion analysis gives $-3.10$. Controlling for a closely related news series changes which domestic variation identifies the coefficient.
+
+A second collection change affects the outcome. The \citet{commission2026} reported a change in Croatian consumer survey collection in May 2026 and revised earlier observations in the October release. Ending the late regression in April gives $-6.11$ points on the same scale. The sign therefore survives removal of all outcomes collected under the new procedure. Earlier observations remain revised. Appendix~\ref{app:survey} reports the full sensitivity analysis and the separate threat and act estimates.
+
+\subsection{A retrospective forecasting exercise}
+
+We compare a forecast of $\Delta D_t$ using an intercept, $\Delta D_{t-1}$ and $\Delta G_{t-1}$ with a forecast adding $\Delta H_{t-1}$ or $\Delta S_{t-1}$. Each model starts with 14 usable observations and expands by one observation after each prediction. Domestic changes enter in original units to avoid using a future standard deviation. Within each sample the models share estimation dates and forecast targets.
+
+\begin{table}[!htbp]
+\tabstyle
+\caption{One-month-ahead forecast errors for the change in the expectations gap}\label{tab:forecast}
+\input{tables/forecast.tex}
+\notes{Base and extended columns report root mean squared error (RMSE) in balance points. Gain equals $100(1-\mathrm{RMSE}_{\mathrm{extended}}/\mathrm{RMSE}_{\mathrm{base}})$. Wins count smaller absolute errors. Each row uses revised news and survey observations.}
+\end{table}
+
+Adding broad coverage raises early root mean squared error by 26.4\% and lowers late error by 30.9\% (Table~\ref{tab:forecast}). Mean absolute errors give the same ordering, rising from 2.16 to 3.01 early and falling from 4.27 to 2.90 late. The security series yields the same contrast across periods.
+
+The evaluation windows also differ in where the largest observations fall. The March 2022 news peak is already in the early training history when forecasting begins in May. The March 2026 peak enters the late model as a predictor for April, within the scoring period. A comparison of the two gains therefore confounds the model's performance with the placement of these events. Only 12 months enter the late comparison. We chose the specifications after examining the data and lack the information vintages a forecaster would have used.
+
+\section{Discussion and conclusion}\label{sec:end}
+
+Two comparisons clarify what the Croatian series adds. The March peaks differ mainly in the volume of security reporting, even among outlets present in both months. In April 2025 the choice to include trade measures determines whether Croatian coverage rose or fell. Across the sample, economic-only stories seldom change the sign of a monthly movement. They nevertheless account for a substantial part of the later variation left unexplained by global GPR.
+
+The interpretation depends on the research question. To compare coverage of conflict across markets, the security series avoids counting an isolated tariff report as conflict news. To study attention to trade restrictions, excluding every story with security language would discard much of the sanctions reporting in March 2022. Reporting the intersection alongside both margins lets a researcher choose the appropriate population of stories. Neither series measures the likelihood of conflict, the attention an individual actually pays or the economic cost of an event.
+
+Two measurement problems remain. First, the provisional rules require independent validation on matched and unmatched stories. Agreement with a benchmark cannot establish the precision of a dictionary \citep{grimmer2013}. Second, the two collection systems need a comparison on identical dates, outlets and text fields. That comparison would help separate a change in capture from a change in the news agenda. A test of geographic proximity would in addition require the same events across several media markets and measures of exposure specified before observing coverage.
+
+The consumer results warrant particular caution. A common economic development can alter news supply and expectations at the same time. Neither lagging the news nor conditioning on global GPR removes that possibility. The strongest evidence here concerns the composition of coverage. An analysis of consumer responses would benefit from new survey vintages, predetermined forecasts and information on what respondents read.
+
+\clearpage
+\section*{Data and code availability}
+
+The \href{https://github.com/lusiki/geoPolitico_index/releases/tag/v0.1.0}{version 0.1.0 research archive} contains the underlying aggregate inputs. The \href{https://github.com/lusiki/geoPolitico_index/tree/paper/academic-revision}{manuscript repository} includes the additional diagnostics, tables, figure code and replication instructions. Croatian inputs use Determ classification \texttt{5c9dc6e699ab-4d154a8e43d1} and dictionary \texttt{seed-v0.3}. Public replication starts from aggregate counts. Licensed text, article identifiers and individual review records are excluded.
+
+The \href{https://www.matteoiacoviello.com/gpr.htm}{GPR data} of \citet{caldara2022} and the \href{https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2610/consumer_total_nsa_nace2.zip}{October 2026 survey archive} were downloaded on 9 November 2026. We align dates, compute shares and transform indices as described above. The GPR data are distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Subsequent revisions can change the estimates. The project records source hashes and distinguishes public replications from the companion study's auxiliary results.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{apalike}
+{\small\bibliography{references}}
+
+\clearpage
+\appendix
+\section{Outlet comparisons and policy dates}\label{app:outlets}
+
+We group each outlet's stories separately by day and headline, then divide its own matches by its own eligible groups. This retains a syndicated story once per outlet. The equal-weight series in Table~\ref{tab:correlations} averages these 22 shares each month. Pooling outlet counts would give large outlets more influence and duplicate cross-outlet stories relative to the main series.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/outlets.pdf}
+\caption{Paired comparisons for the same 22 Croatian outlets}\label{fig:outlets}
+\notes{Rows use anonymous outlet codes, sorted by the difference in panel A. Each line connects two observations for the same outlet. Panel B subtracts the inclusive trade rate from the inclusive sanctions rate. Stories with both flags cancel. Positive values indicate more sanctions coverage. The second comparison month differs across panels.}
+\end{figure}
+
+Panel A of Figure~\ref{fig:outlets} compares the two March peaks. The equal-weight mean falls from 27.17\% to 14.67\%. Panel B compares the two high readings of the policy union. The ordering is consistent across outlets, but the differences vary considerably. In particular, two outlets record more than 200 additional trade matches relative to sanctions per 1,000 stories in April 2025. The common sign carries more information about the breadth of the change than the aggregate volume alone.
+
+\subsection{Matching dates to earlier weekdays}
+
+The sanctions calendar covers EU packages 5--21 against Russia \citep{council2026}. We exclude the first four packages because they are concentrated around the invasion of Ukraine. For tariffs we use the distinct key dates associated with Executive Order 14257 in table 2 of \citet{crs2026}, taking the first day of a range. These dates include announcements and implementation steps. The first listed action precedes the order.
+
+For instrument $j$, $R_j(d)$ counts matches per 1,000 eligible groups over days $d$ and $d+1$. The baseline averages three earlier windows starting on the same weekday,
+\begin{equation}\label{eq:event}
+ A_j(d)=R_j(d)-\frac{1}{3}\sum_{k=1}^{3}R_j(d-7k).
+\end{equation}
+Each rate uses a ratio of summed counts. The weekday comparison absorbs regular calendar patterns. Decisions can fall in both focal and reference windows, inducing dependence.
+
+\begin{table}[!htbp]
+\tabstyle
+\caption{Changes in instrument coverage around listed policy dates}\label{tab:events}
+\input{tables/events.tex}
+\notes{Differences are matches per 1,000 eligible stories. The top rows use sanctions coverage and the bottom rows use trade coverage. Rises count strictly positive differences. The full EU calendar includes two dates in the January--June 2024 transition. The second row removes them.}
+\end{table}
+
+The five April tariff dates account for most of the high mean in Table~\ref{tab:events}. Removing those dates lowers the mean from 11.31 to 0.48 per 1,000 and the median from 1.25 to 0.10. On 20 May 2025, an EU package date, sanctions coverage rose by 5.35 while trade coverage fell by 10.41. The union fell by 4.91. Overlapping matches explain why changes in inclusive rates need not sum to the change in the union. Neither the calendar design nor these topical matches identify the causal effect of a policy decision.
+
+\subsection{Lexical sensitivity and independent coding}
+
+The Croatian expression \textit{trgovinski rat} (trade war) can activate both the economic and act rules. We remove trade-war expressions when retesting security, holding the original actor flag fixed. This removes the security flag from 3,085 mixed stories, including 1,005 of 1,834 in April 2025. The broad numerator is unchanged because these stories retain an economic match. Masked security coverage falls by 1.220 percentage points in April. Comparing broad and masked security changes yields five opposite signs, adding May 2025 to Table~\ref{tab:reversals}.
+
+The word \textit{carina} can refer to customs administration, and sanctions can be disciplinary. The \href{https://github.com/lusiki/geoPolitico_index/tree/v0.1.0/extensions/validation}{coding protocol} proposes two independent Croatian-speaking readers and 200 groups per year. Each year's allocation is 30 trade-only, 30 sanctions-only, 10 with both, 60 other broad or full-text matches and 70 background stories. Population weights restore the stratum proportions. The design distinguishes incidental mentions from substantive coverage. No independent ratings are supplied. Estimating recall may require more background cases, and security matches need their own validation sample.
+
+\clearpage
+\section{Inference and survey sensitivity}\label{app:survey}
+
+We draw blocks with replacement from uniform start months, wrap at the end of each period and trim to the original length. We recompute both correlations on identical draws and report the 2.5th and 97.5th percentiles of their difference.
+
+The March peak enters outcome changes in March and April and lagged predictor changes in April and May. The peak check omits all three rows, preserving the original scale and calendar spacing. We use \citet{nw1987} standard errors with Bartlett weights, two lags and a variance correction of $n/(n-k)$ for $k$ coefficients including the intercept. Intervals use 1.96 standard errors without adjustment for multiple comparisons.
+
+\begin{table}[!htbp]
+\tabstyle
+\caption{Late-period gap estimates around the May 2026 survey change}\label{tab:break}
+\input{tables/break.tex}
+\notes{The dependent variable is the monthly change in the national less household balance. Every row uses the same October 2026 vintage and the full late-period standard deviation of 1.676 percentage points. HAC denotes heteroskedasticity and autocorrelation consistent inference.}
+\end{table}
+
+Omitting May removes the change across survey procedures. Ending in April removes all later changes as well (Table~\ref{tab:break}). Both estimates remain negative.
+
+\subsection{Joint domestic components}
+
+We replace the broad regressor with two standardised domestic changes and retain the global control. Security and economic-only groups are disjoint. Threats and acts overlap extensively. Of 110,897 threat matches, 80,937 also match acts. Each coefficient conditions on the other regressor.
+
+\begin{table}[!htbp]
+\tabstyle
+\caption{Joint models for the change in the national less household gap}\label{tab:components}
+\input{tables/components.tex}
+\notes{The two blocks report separate regressions on 34 early and 26 late observations. Each domestic change uses its own standard deviation. The final row subtracts the act coefficient from the threat coefficient using their joint covariance. Inference follows Table~\ref{tab:survey}.}
+\end{table}
+
+Both economic-only intervals span zero. The late act coefficient is more negative than the threat coefficient. The early contrast has the opposite sign and is imprecise. Overlapping flags limit what these comparisons can tell us about individual responses.
+
+\end{document}

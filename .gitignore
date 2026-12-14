@@ -26,6 +26,15 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# Local LaTeX state. Keep the .bbl for a standalone preprint build.
+paper/*.aux
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
 # Local extended analysis
 outlets.csv
 validity.csv

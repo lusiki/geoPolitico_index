@@ -257,3 +257,51 @@ for e in events.itertuples():
 save(event_stats,'event_changes')
 print('Replicated',len(d),'days,',len(x),'months,',int(m.eligible.sum()),'story groups and',len(panel),'outlet-months.')
 print('All',int((compare.difference_pp>0).sum()),'outlets with higher HGR shares in March 2022 than March 2026.')
+
+# Additional checks for the manuscript. Keep the v0.1.0 outputs intact.
+changes, contributions, cuts = [], [], []
+for rg, peak in peaks.items():
+    sub = v.loc[v.regime == rg].join(s)
+    rates = sub[['hgr_pct', 'security_pct', 'economic_only_pct', 'economic_only_trade_pct',
+                 'security_masked_pct', 'gpr_pct']].copy()
+    rates['broad_ex_trade_e_pct'] = rates.hgr_pct - rates.economic_only_trade_pct
+    change = rates.diff().iloc[1:].rename(columns=lambda k: k.replace('_pct', '_change_pp'))
+    change.insert(0, 'regime', rg)
+    for label, field in [('security', 'security'), ('masked', 'security_masked'),
+                         ('global', 'gpr'), ('ex_trade_e', 'broad_ex_trade_e')]:
+        change['opposite_' + label] = (change.hgr_change_pp * change[field + '_change_pp'] < 0).astype(int)
+    changes.append(change)
+
+    # For components S and E, cov(u_j,u_H)/var(u_H) sums to one. The
+    # trade subset of E is nested and must not be added a second time.
+    omit = pd.Timestamp('2025-04-01') if rg == 'R2' else None
+    for sample, z in [('full', sub), ('omit_peak', sub.drop(peak))] + (
+            [('omit_april_2025', sub.drop(omit))] if omit is not None else []):
+        X = np.column_stack([np.ones(len(z)), z.gpr_index])
+        Y = z[['hgr_pct', 'security_pct', 'economic_only_pct', 'economic_only_trade_pct']].to_numpy()
+        U = Y - X @ np.linalg.lstsq(X, Y, rcond=None)[0]
+        weight = (U.T @ U[:, 0]) / (U[:, 0] @ U[:, 0])
+        assert np.isclose(weight[1]+weight[2], 1)
+        contributions.append(dict(period=rg, sample=sample, n=len(z),
+            security=weight[1], economic_only=weight[2], trade_in_economic_only=weight[3],
+            broad_r=z.hgr_pct.corr(z.gpr_index), security_r=z.security_pct.corr(z.gpr_index)))
+
+    # Commission's Oct 2026 release revised earlier Croatian balances for
+    # a collection change in May. All rows here use that same vintage and
+    # the full-period SD, including when we restrict the end of the sample.
+    if rg == 'R2':
+        dif = sub[['gap', 'hgr_pct', 'gpr_index']].diff()
+        design = dif[['hgr_pct', 'gpr_index']].shift().join(dif.gap).dropna()
+        sigma = design.hgr_pct.std()
+        boundary = pd.Timestamp('2026-05-01')
+        for sample, z in [('full', design), ('omit_may_2026', design.drop(boundary)),
+                          ('through_april_2026', design.loc[design.index < boundary])]:
+            X = np.column_stack([np.ones(len(z)), z.hgr_pct / sigma, z.gpr_index])
+            b, V, r2 = fit(X, z.gap.to_numpy(), 2, z.index)
+            se = np.sqrt(V[1, 1])
+            cuts.append(dict(period=rg, sample=sample, n=len(z), news_sd_pp=sigma, beta=b[1],
+                             se=se, lo=b[1]-1.96*se, hi=b[1]+1.96*se, r2=r2))
+write(pd.concat(changes), OUT/'monthly_changes.csv')
+save(contributions, 'residual_weights')
+save(cuts, 'survey_break')
+print('Computed within-period changes, residual weights and survey collection checks.')

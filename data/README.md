@@ -53,3 +53,9 @@ The common and original indices differ by design. For tracking frequency use the
 - [Global monthly GPR](inputs/gpr_monthly.csv) preserves `GPR`, `GPRT`, `GPRA`, `SHARE_GPR` in percent and `N10`, the ten-paper article count. `GPR_reference_pct` is the mean of monthly shares in 1985–2019 calculated before selecting the 70 months.
 - [Global daily GPR](inputs/gpr_daily.csv) preserves `GPRD`, `GPRD_THREAT`, `GPRD_ACT` and `N10D`. No moving average is applied.
 - [Survey balances](inputs/expectations.csv) contain European Commission DG ECFIN Croatian unadjusted total consumer balances `national_q4` and `household_q2` in points. The horizons are the next twelve months. The paper subtracts the latter from the former before taking changes.
+
+## Manuscript diagnostics
+
+- [Within-period changes](../analysis/monthly_changes.csv) use the month at the end of the difference. All `_change_pp` fields measure percentage points. `economic_only_trade` is the part of economic-only coverage matching trade terms. `broad_ex_trade_e` removes just that part. Each `opposite_` indicator is one when that comparator and broad coverage change in strictly opposite directions.
+- [Residual weights](../analysis/residual_weights.csv) use the full period or refit after omitting the named observation. `security` and `economic_only` are additive covariance contributions. `trade_in_economic_only` is nested in `economic_only`. The `_r` fields are Pearson correlations with original monthly GPR.
+- [Survey sensitivity](../analysis/survey_break.csv) reports the broad coefficient on the gap under three outcome windows. See the [May 2026 revision note](../SOURCES.md#survey-balances). The conventions for `news_sd_pp`, `beta`, `se`, `lo`, `hi` and `r2` match the [regression guide](../REPLICATION.md).
